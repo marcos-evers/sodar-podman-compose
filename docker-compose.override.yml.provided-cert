@@ -12,5 +12,5 @@ services:
       - "--providers.file.watch=true"
     volumes:
       - ./volumes/traefik/letsencrypt:/letsencrypt:z,U
-      - /run/user/1000/podman/podman.sock:/var/run/docker.sock
+      - /run/user/25807/podman/podman.sock:/var/run/docker.sock
       - ./config/traefik:/etc/traefik:z

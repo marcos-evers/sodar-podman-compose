@@ -128,7 +128,7 @@ x-sodar: &default-sodar
 
 services:
   traefik:
-    image: traefik:v3.7
+    image: docker.io/traefik:v3.7
     ports:
       - "8080:80"
       - "8443:443"
@@ -145,10 +145,10 @@ services:
       - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
     volumes:
       - ./volumes/traefik/letsencrypt:/letsencrypt:z,U
-      - /run/run/user/1000/podman/podman.sock:/var/run/docker.sock
+      - /run/user/25807/podman/podman.sock:/var/run/docker.sock
 
   postgres:
-    image: postgres:16
+    image: docker.io/postgres:16
     shm_size: 512mb
     environment:
       POSTGRES_USER: ${POSTGRES_USERNAME}
@@ -166,7 +166,7 @@ services:
       - ./volumes/postgres/data:/var/lib/postgresql/data:z,U
 
   redis:
-    image: redis:8
+    image: docker.io/redis:8
     networks:
       - sodar
     restart: unless-stopped
